@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ActivityIndicator,
-  Image, ScrollView, TextInput, KeyboardAvoidingView,
+  Image, ScrollView, TextInput, KeyboardAvoidingView, Keyboard,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -32,6 +32,19 @@ export default function LoginScreen() {
   const [emailLoading, setEmailLoading] = useState(false);
   const [resetLoading, setResetLoading] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const scrollRef = useRef<ScrollView>(null);
+
+  // Android only scrolls a focused input just barely into view, leaving the
+  // password field half-covered and the Log in button under the keyboard. The
+  // email form sits at the bottom of the page, so scrolling to the end shows
+  // every field plus the submit button above the keyboard.
+  useEffect(() => {
+    if (!emailMode) return;
+    const sub = Keyboard.addListener('keyboardDidShow', () => {
+      setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 50);
+    });
+    return () => sub.remove();
+  }, [emailMode]);
 
   function openEmailForm(signUp: boolean) {
     setIsSignUp(signUp);
@@ -118,7 +131,7 @@ export default function LoginScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Edge-to-edge (Android 15+) no longer resizes the window for the keyboard, so pad on both platforms. */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+        <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
           <LinearGradient colors={[theme.primaryDark, theme.primary, theme.primaryLight]} style={styles.hero}>
             <Image source={require('@/assets/images/logo-mark.png')} style={styles.iconWrap} />
             <Text style={styles.appName}>MediVision AI</Text>
