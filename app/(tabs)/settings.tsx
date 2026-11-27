@@ -284,7 +284,7 @@ export default function SettingsScreen() {
             </View>
             <Text style={[styles.aboutDesc, { color: theme.textSecondary }]}>
               A companion to medivisionai.in for trying open chest X-ray models and learning what each
-              ChestX-ray14 finding means. Research and educational use only — not a medical device.
+              ChestX-ray14 finding means. Research and educational use only, not a medical device.
             </Text>
             <View style={[styles.divider, { backgroundColor: theme.border }]} />
             <TouchableOpacity style={styles.linkRow} onPress={() => Linking.openURL('https://medivisionai.in')}>

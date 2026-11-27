@@ -24,7 +24,7 @@ const DEFAULT: ConditionInfo = {
     'One of the 14 thoracic findings labelled in the NIH ChestX-ray14 dataset. The model outputs an independent probability for each.',
   meaning:
     'A higher score means the model considers the pattern for this finding more likely present in the image. It is not a diagnosis.',
-  causes: ['Many possible causes — correlate with history and clinical exam.'],
+  causes: ['Many possible causes. Correlate with history and clinical exam.'],
   radiographicSigns: ['Varies by finding and severity.'],
 };
 
@@ -53,7 +53,7 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     name: 'Cardiomegaly',
     short: 'Enlarged cardiac silhouette.',
     description:
-      'The heart shadow is larger than expected — on a frontal film, a cardiothoracic ratio above ~0.5.',
+      'The heart shadow is larger than expected. On a frontal film, a cardiothoracic ratio above ~0.5.',
     meaning:
       'Points to chamber enlargement, myocardial disease, or a pericardial effusion. Needs echocardiography to characterise.',
     causes: [
@@ -74,7 +74,7 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     description:
       'Abnormal collection of fluid between the visceral and parietal pleura, layering with gravity.',
     meaning:
-      'A non-specific sign of an underlying process — cardiac, infective, inflammatory, or malignant. Size and chronicity matter.',
+      'A non-specific sign of an underlying process (cardiac, infective, inflammatory, or malignant). Size and chronicity matter.',
     causes: [
       'Heart failure (usually bilateral)',
       'Pneumonia (parapneumonic) or empyema',
@@ -94,7 +94,7 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     description:
       'A broad ChestX-ray14 label for hazy or patchy density where alveolar or interstitial spaces are filled with fluid, cells, or other material.',
     meaning:
-      'Non-specific — overlaps with consolidation, oedema, and inflammation. Distribution and clinical context narrow it down.',
+      'Non-specific; overlaps with consolidation, oedema, and inflammation. Distribution and clinical context narrow it down.',
     causes: [
       'Infection (pneumonia)',
       'Pulmonary oedema',
@@ -117,8 +117,8 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     causes: [
       'Primary lung cancer',
       'Metastasis',
-      'Infective — abscess, tuberculoma, fungal ball',
-      'Benign — hamartoma, bronchogenic cyst',
+      'Infective: abscess, tuberculoma, fungal ball',
+      'Benign: hamartoma, bronchogenic cyst',
     ],
     radiographicSigns: [
       'Rounded or lobulated opacity > 3 cm',
@@ -175,7 +175,7 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     causes: [
       'Spontaneous (tall thin young people, ruptured bleb)',
       'Trauma or iatrogenic (line insertion, biopsy)',
-      'Underlying lung disease — COPD, cystic fibrosis',
+      'Underlying lung disease: COPD, cystic fibrosis',
     ],
     radiographicSigns: [
       'Visible visceral pleural line with no lung markings beyond it',
@@ -283,7 +283,7 @@ const CONDITIONS: Record<string, ConditionInfo> = {
     name: 'Hiatus / Diaphragmatic Hernia',
     short: 'Abdominal contents projecting into the thorax.',
     description:
-      'Herniation of stomach or other abdominal contents through the diaphragm — most commonly a hiatus hernia through the oesophageal opening.',
+      'Herniation of stomach or other abdominal contents through the diaphragm, most commonly a hiatus hernia through the oesophageal opening.',
     meaning:
       'Hiatus hernia is common and often incidental. A large or traumatic diaphragmatic hernia can be clinically significant.',
     causes: [

@@ -130,7 +130,7 @@ export default function HomeScreen() {
           <Card>
             <Text style={[styles.aboutTitle, { color: theme.text }]}>About this app</Text>
             <Text style={[styles.aboutText, { color: theme.textSecondary }]}>
-              MediVision AI is a companion to medivisionai.in — a way to try the same open
+              MediVision AI is a companion to medivisionai.in, a way to try the same open
               ChestX-ray14 models on your own images and read about what each of the 14 findings
               means. It's built for learning and demos, not diagnosis.
             </Text>

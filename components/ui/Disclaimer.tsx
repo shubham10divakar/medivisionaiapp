@@ -20,7 +20,7 @@ export function Disclaimer({ compact = false }: { compact?: boolean }) {
       <Ionicons name="information-circle-outline" size={compact ? 14 : 16} color={theme.warning} />
       <Text style={[styles.text, { color: theme.textSecondary }, compact && styles.compactText]}>
         {compact
-          ? 'Research demo — not a diagnostic tool.'
+          ? 'Research demo, not a diagnostic tool.'
           : 'MediVision AI is a research and educational demo of open X-ray models. It is not a medical device and must not be used for diagnosis or clinical decisions.'}
       </Text>
     </View>

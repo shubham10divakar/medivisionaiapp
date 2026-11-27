@@ -70,7 +70,7 @@ export default function ResultScreen() {
               <Text style={[styles.meta, { color: theme.textMuted }]}>{new Date(cloud.timestamp).toLocaleString()}</Text>
             )}
             <Text style={[styles.cloudNote, { color: theme.textMuted }]}>
-              ☁ Loaded from cloud — the image and full per-finding scores are kept only on the device that ran it.
+              ☁ Loaded from cloud. The image and full per-finding scores are kept only on the device that ran it.
             </Text>
           </Card>
           <Disclaimer />
@@ -103,7 +103,7 @@ export default function ResultScreen() {
           ) : (
             <Text style={[styles.clearText, { color: theme.textSecondary }]}>
               No finding scored at or above the {r.threshold ?? 0.5} threshold. The model reads this study as
-              unremarkable — which is not the same as a clinical all-clear.
+              unremarkable, which is not the same as a clinical all-clear.
             </Text>
           )}
           <View style={[styles.divider, { backgroundColor: theme.border }]} />

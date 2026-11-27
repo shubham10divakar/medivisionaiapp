@@ -28,7 +28,7 @@ const SLIDES = [
   {
     icon: 'book-outline',
     title: 'Learn what they mean',
-    body: 'Tap any finding for a plain-language explainer. This is a teaching and demo tool — not a diagnosis.',
+    body: 'Tap any finding for a plain-language explainer. This is a teaching and demo tool, not a diagnosis.',
   },
 ] as const;
 

@@ -73,7 +73,7 @@ export function FeedbackModal({ visible, onClose }: Props) {
   }
 
   function openMailto() {
-    const subject = encodeURIComponent(`MediVision Feedback [${category}] — v${APP_VERSION}`);
+    const subject = encodeURIComponent(`MediVision Feedback [${category}] - v${APP_VERSION}`);
     const body = encodeURIComponent(
       `Rating: ${rating}/5\nCategory: ${category}\n\n${message || '(no message)'}\n\n---\nDevice: ${Platform.OS} ${Platform.Version}`,
     );
