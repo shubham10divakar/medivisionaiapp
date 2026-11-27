@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useStore } from '@/store/useStore';
 import { useTheme } from '@/hooks/useTheme';
+import { useExitConfirmation } from '@/hooks/useExitConfirmation';
 import { Card } from '@/components/ui/Card';
 import { PositivePill, FindingCountBadge } from '@/components/ui/PositivePill';
 import { CoachMark } from '@/components/ui/CoachMark';
@@ -16,6 +17,7 @@ export default function HomeScreen() {
   const theme = useTheme();
   const { history, selectedModel } = useStore();
   const ctaRef = useRef<View>(null);
+  useExitConfirmation();
 
   const totalRuns = history.length;
   const positiveFindings = history.reduce(
