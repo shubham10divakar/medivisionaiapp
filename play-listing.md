@@ -38,7 +38,7 @@ Atelectasis, Cardiomegaly, Consolidation, Edema, Effusion, Emphysema, Fibrosis, 
 WHY USE IT
 
 • Learn medical imaging faster: connect each finding name to what it looks like and why it happens.
-• Understand AI in healthcare: see how chest X-ray AI works, and how a deep learning model produces per-finding confidence scores, and why a threshold matters.
+• Understand AI in healthcare: see how chest X-ray AI works, from how a deep learning model produces per-finding confidence scores to why a threshold matters.
 • Compare model architectures: see for yourself how a transformer and a convolutional network differ in speed and output.
 • Study anywhere: the reference material in the Learn section is always at hand on your phone.
 
