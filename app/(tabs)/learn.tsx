@@ -14,6 +14,7 @@ const LABELS = getAllConditionLabels();
 type Row =
   | { type: 'models' }
   | { type: 'sectionHeader' }
+  | { type: 'noResults' }
   | { type: 'condition'; label: string };
 
 export default function LearnScreen() {
@@ -32,6 +33,7 @@ export default function LearnScreen() {
       ...(query.trim() ? [] : [{ type: 'models' as const }]),
       { type: 'sectionHeader' as const },
       ...conditions.map((c) => ({ type: 'condition' as const, label: c.label })),
+      ...(conditions.length === 0 ? [{ type: 'noResults' as const }] : []),
     ],
     [conditions, query],
   );
@@ -69,7 +71,20 @@ export default function LearnScreen() {
       return (
         <View style={styles.sectionHeader}>
           <Text style={[styles.sectionHeaderText, { color: theme.primary }]}>
-            {LABELS.length} thoracic findings
+            {query.trim()
+              ? `${conditions.length} of ${LABELS.length} thoracic findings`
+              : `${LABELS.length} thoracic findings`}
+          </Text>
+        </View>
+      );
+    }
+    if (item.type === 'noResults') {
+      return (
+        <View style={styles.empty}>
+          <Ionicons name="search-outline" size={32} color={theme.textMuted} />
+          <Text style={[styles.emptyTitle, { color: theme.text }]}>No results found</Text>
+          <Text style={[styles.emptySub, { color: theme.textMuted }]}>
+            Nothing matches "{query.trim()}". Try another term, like "nodule" or "effusion".
           </Text>
         </View>
       );
@@ -128,11 +143,8 @@ export default function LearnScreen() {
         renderItem={renderRow}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            <Text style={[styles.emptyTitle, { color: theme.text }]}>No matches</Text>
-          </View>
-        }
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       />
     </SafeAreaView>
   );
@@ -164,6 +176,7 @@ const styles = StyleSheet.create({
   iconWrap: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   condName: { fontSize: 14, fontWeight: '700' },
   condShort: { fontSize: 11, marginTop: 2 },
-  empty: { alignItems: 'center', paddingTop: 40 },
+  empty: { alignItems: 'center', paddingTop: 32, paddingHorizontal: 24, gap: 8 },
   emptyTitle: { fontSize: 16, fontWeight: '700' },
+  emptySub: { fontSize: 13, textAlign: 'center', lineHeight: 19 },
 });

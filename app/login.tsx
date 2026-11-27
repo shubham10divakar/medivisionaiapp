@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, ActivityIndicator,
-  Image, ScrollView, TextInput, KeyboardAvoidingView, Platform,
+  Image, ScrollView, TextInput, KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -116,14 +116,15 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]}>
-      <LinearGradient colors={[theme.primaryDark, theme.primary, theme.primaryLight]} style={styles.hero}>
-        <Image source={require('@/assets/images/logo-mark.png')} style={styles.iconWrap} />
-        <Text style={styles.appName}>MediVision AI</Text>
-        <Text style={styles.tagline}>Live chest X-ray model demos</Text>
-      </LinearGradient>
-
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      {/* Edge-to-edge (Android 15+) no longer resizes the window for the keyboard, so pad on both platforms. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+          <LinearGradient colors={[theme.primaryDark, theme.primary, theme.primaryLight]} style={styles.hero}>
+            <Image source={require('@/assets/images/logo-mark.png')} style={styles.iconWrap} />
+            <Text style={styles.appName}>MediVision AI</Text>
+            <Text style={styles.tagline}>Live chest X-ray model demos</Text>
+          </LinearGradient>
+          <View style={styles.body}>
           {emailMode ? (
             <>
               <TouchableOpacity onPress={closeEmailForm} style={styles.backBtn}>
@@ -184,7 +185,7 @@ export default function LoginScreen() {
             <>
               <Text style={[styles.welcomeTitle, { color: theme.text }]}>Welcome</Text>
               <Text style={[styles.welcomeSub, { color: theme.textSecondary }]}>
-                Sign in to sync your runs, or continue without an account — everything works either way.
+                Sign in to sync your runs, or continue without an account. Everything works either way.
               </Text>
 
               {googleConfigured && (
@@ -248,6 +249,7 @@ export default function LoginScreen() {
               </View>
             </>
           )}
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

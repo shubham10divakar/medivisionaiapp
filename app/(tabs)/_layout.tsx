@@ -1,9 +1,12 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/hooks/useTheme';
 
 export default function TabLayout() {
   const theme = useTheme();
+  // Android 15+ draws edge-to-edge, so the tab bar must clear the system nav bar itself.
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -12,8 +15,8 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: theme.tabBar,
           borderTopColor: theme.border,
-          height: 62,
-          paddingBottom: 6,
+          height: 62 + insets.bottom,
+          paddingBottom: 6 + insets.bottom,
           paddingTop: 4,
         },
         tabBarActiveTintColor: theme.tabBarActive,
