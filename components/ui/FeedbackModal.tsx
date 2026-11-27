@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import React, { useState } from 'react';
 import {
   Modal, View, Text, StyleSheet, TouchableOpacity,
@@ -10,7 +11,7 @@ import { submitFeedback } from '@/services/firebase';
 
 const CATEGORIES = ['Bug', 'Suggestion', 'Other'] as const;
 type Category = (typeof CATEGORIES)[number];
-const APP_VERSION = '1.0.0';
+const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 interface Props {
   visible: boolean;

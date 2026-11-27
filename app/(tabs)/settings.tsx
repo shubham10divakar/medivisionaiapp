@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, Switch, TouchableOpacity, TextInput, ScrollView, Linking, Image, Alert,
@@ -14,7 +15,7 @@ import { MODELS } from '@/constants/models';
 import { healthCheck } from '@/services/api';
 import { signOut, deleteAccount } from '@/services/firebase';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 export default function SettingsScreen() {
   const theme = useTheme();
